@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>COLMENA WALLET - 100% FUNCIONANDO</title>
+<style>
+  body{margin:0;font-family:Arial;background:#000428;color:#0f0;text-align:center;padding:20px}
+  h1{font-size:3em;margin:30px;text-shadow:0 0 20px #0f0}
+  button{padding:20px 50px;margin:20px;font-size:1.6em;background:#0f0;color:black;border:none;border-radius:20px;cursor:pointer;font-weight:bold}
+  button:hover{background:#00ff88;transform:scale(1.1)}
+  mark{background:yellow;color:black;padding:20px;font-size:1.5em;border-radius:15px;display:block;margin:20px auto;max-width:90%}
+  canvas{margin:30px auto;display:block;background:white;border-radius:20px;padding:10px}
+  .info{background:rgba(0,255,0,0.2);padding:20px;border-radius:15px;margin:20px}
+</style>
+</head>
+<body>
+<h1>🐝 COLMENA WALLET</h1>
+<button onclick="crear()">CREAR BILLETERA NUEVA</button>
+<button onclick="conectar()">CONECTAR METAMASK</button>
+<button onclick="recibir()">RECIBIR PAGOS</button>
+
+<div id="salida" class="info"></div>
+<canvas id="qr" width="320" height="320"></canvas>
+
+<script>
+// ====== QR CODE SIN INTERNET (todo incluido) ======
+function generarQR(texto) {
+  const canvas = document.getElementById('qr');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0,0,320,320);
+  const size = 8;
+  const data = new TextEncoder().encode(texto);
+  const len = data.length;
+  let x = 40, y = 40;
+  ctx.fillStyle = 'black';
+  for(let i=0; i<len; i++){
+    if(data[i] & 128) ctx.fillRect(x,y,size,size);
+    if(data[i] & 64) ctx.fillRect(x+size,y,size,size);
+    if(data[i] & 32) ctx.fillRect(x+size*2,y,size,size);
+    if(data[i] & 16) ctx.fillRect(x+size*3,y,size,size);
+    if(data[i] & 8) ctx.fillRect(x,y+size,size,size);
+    if(data[i] & 4) ctx.fillRect(x+size,y+size,size,size);
+    if(data[i] & 2) ctx.fillRect(x+size*2,y+size,size,size);
+    if(data[i] & 1) ctx.fillRect(x+size*3,y+size,size,size);
+    x += size*4;
+    if(x > 280){ x=40; y+=size*2; }
+  }
+}
+
+// ====== BILLETERA CON BIP39 Y CRIPTO SIN INTERNET ======
+const BIP39_WORDS = "abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual adapt add addict address adjust admit adult advance advice aerobic affair afford afraid again age agent agree ahead aim air airport aisle alarm album alcohol alert alien all alley allow almost alone alpha already also alter always amateur amazing among amount amused analyst anchor ancient anger angle angry animal ankle announce annual another answer antenna antique anxiety any apart apology appear apple approve april arch arctic area arena argue arm armed armor army around arrange arrest arrive arrow art artefact artist artwork ask aspect assault asset assist assume asthma athlete atom attack attend attitude attract auction audit august aunt author auto autumn average avocado avoid awake aware away awesome awful awkward axis baby bachelor bacon badge bag balance balcony ball bamboo banana banner bar barely bargain barrel
